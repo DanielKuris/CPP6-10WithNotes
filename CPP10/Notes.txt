@@ -1,0 +1,142 @@
+# STL ALGORITHMS — ASSIGNMENT 10 NOTES
+
+1. GENERAL IDEA OF THE ASSIGNMENT
+
+---
+
+This assignment focuses on replacing manual loops with STL algorithms from:
+
+* <algorithm>
+* <numeric>
+
+You are expected to:
+
+* process data using standard algorithms instead of writing explicit loops
+* work with vectors, strings, and streams
+* apply transformations, queries, set operations, permutations, and numeric utilities
+
+Main goal:
+Learn to express common operations in a clean, functional-style STL approach.
+
+================================================
+
+2. IO ITERATORS
+
+---
+
+IO iterators connect STL algorithms directly to input/output streams.
+
+They allow streams (cin/cout/files) to behave like containers.
+
+OUTPUT: ostream_iterator
+
+* Used to write container values to an output stream
+
+Example:
+copy(v.begin(), v.end(),
+ostream_iterator<int>(cout, " "));
+
+Behavior:
+
+* prints each element to the stream
+* adds delimiter after each element
+* works seamlessly with STL algorithms like copy
+
+---
+
+INPUT: istream_iterator
+
+* Used to read values from an input stream
+
+Example:
+vector<int> v;
+copy(istream_iterator<int>(cin),
+istream_iterator<int>(),
+back_inserter(v));
+
+Behavior:
+
+* reads values until input ends (EOF / invalid input)
+* treats input stream like a range
+
+Key idea:
+Streams become iterable ranges usable by STL algorithms.
+
+================================================
+
+3. IOTA
+
+---
+
+std::iota fills a container with sequential values.
+
+Example:
+vector<int> v(5);
+iota(v.begin(), v.end(), 10);
+
+Result:
+10 11 12 13 14
+
+How it works:
+
+* starts from given value
+* increments by 1 for each element
+
+Equivalent to:
+for (int i = 0; i < v.size(); i++)
+v[i] = start + i;
+
+Use cases:
+
+* generating test data
+* creating index sequences
+* initializing ranges before permutations
+
+================================================
+
+4. ERASE-REMOVE IDIOM
+
+---
+
+Used to actually remove elements from a vector.
+
+Problem:
+Algorithms like remove / remove_if do NOT change container size.
+
+Example (WRONG expectation):
+remove(v.begin(), v.end(), x);
+// elements are only moved, not erased
+
+---
+
+Correct solution:
+v.erase(remove(v.begin(), v.end(), x), v.end());
+
+How it works:
+
+1. remove moves valid elements to front
+2. returns new logical end
+3. erase deletes the remaining “garbage” tail
+
+---
+
+Applies to:
+
+* remove
+* remove_if
+* unique
+
+Examples:
+
+Remove value:
+v.erase(remove(v.begin(), v.end(), 5), v.end());
+
+Remove by condition:
+v.erase(remove_if(v.begin(), v.end(), pred), v.end());
+
+Remove duplicates:
+sort(v.begin(), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());
+
+Key idea:
+STL algorithms rearrange — erase finalizes deletion.

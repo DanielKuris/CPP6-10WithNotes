@@ -1,0 +1,219 @@
+# Assignment 6 – Notes (Zoo System)
+
+## 1. clone() + Prototype Idea
+
+`clone()` creates a **real copy of the object while preserving its actual type**.
+
+Example:
+
+```cpp
+Animal* a = new Bird();
+Animal* b = a->clone();
+```
+
+Even though the type is `Animal*`, the returned object is still a `Bird`.
+
+Each derived class implements:
+
+```cpp
+Animal* clone() const;
+```
+
+Typical implementation:
+
+```cpp
+return new Bird(*this);
+```
+
+### Why it returns Animal*
+
+Because Zoo stores:
+
+```cpp
+Animal**
+```
+
+So all objects must be handled uniformly through base pointers.
+
+This is the idea behind the “prototype” pattern:
+
+> Ask the object itself to create a copy of itself instead of manually checking its type.
+
+---
+
+## 2. Why Animal is an Abstract Class
+
+Animal contains pure virtual functions:
+
+```cpp
+virtual string makeSound() const = 0;
+virtual string getAnimalType() const = 0;
+virtual string getDiet() const = 0;
+virtual Animal* clone() const = 0;
+```
+
+This makes Animal abstract.
+
+Meaning:
+
+* You cannot create `Animal` objects
+* Only derived classes (Bird, Mammal, Reptile) can be instantiated
+* Forces every animal type to implement required behavior
+
+---
+
+## What is a virtual function?
+
+A function where the call is decided at **runtime based on the actual object type
+
+Example:
+
+```cpp
+Animal* a = new Bird();
+a->makeSound();
+```
+
+Calls `Bird::makeSound()` because the object is a Bird.
+
+---
+
+## What is pure virtual (=0)?
+
+A function declared with `= 0` means:
+
+* no implementation in base class
+* must be implemented in derived classes
+* makes the class abstract
+
+---
+
+## Why Animal is abstract?
+
+Because:
+
+* it represents a general concept, not a real object
+* behavior depends on specific animal type
+* it enforces implementation of required functions
+
+---
+
+## Why destructor must be virtual?
+
+So deleting via base pointer correctly calls derived destructors:
+
+```cpp
+Animal* a = new Bird();
+delete a;
+```
+
+With virtual destructor:
+
+```
+Bird destructor → Animal destructor
+```
+
+Without it:
+
+* only Animal destructor runs
+* derived cleanup is skipped
+
+---
+
+## What happens during deletion via Animal*?
+
+If destructor is virtual:
+
+1. Correct derived destructor runs first
+2. Base destructor runs after
+3. full cleanup happens safely
+
+If not virtual:
+
+* only base destructor runs
+* undefined behavior / leaks possible
+
+---
+
+## What is object slicing? How clone avoids it?
+
+### Slicing:
+
+```cpp
+Animal a = Bird();
+```
+
+Only the Animal part is copied → Bird data is lost.
+
+### Why clone fixes it:
+
+```cpp
+Animal* a = new Bird();
+Animal* b = a->clone();
+```
+
+Because clone creates:
+
+```cpp
+new Bird(*this)
+```
+
+So full object is preserved.
+
+---
+
+## Rule of 3
+
+If a class manages dynamic memory, it must implement:
+
+1. Destructor
+2. Copy constructor
+3. Assignment operator
+
+Zoo does this because it uses:
+
+```cpp
+Animal**
+```
+
+Without Rule of 3 → memory leaks / double delete / shallow copy bugs
+
+---
+
+## Deep vs Shallow Copy
+
+### Shallow copy
+
+Copies pointers only:
+
+```cpp
+animals = other.animals;
+```
+
+Both objects share same memory → dangerous.
+
+---
+
+### Deep copy
+
+Copies actual objects:
+
+```cpp
+animals[i] = other.animals[i]->clone();
+```
+
+Each Zoo has its own independent animals.
+
+---
+
+## Dynamic dispatch
+
+When a virtual function is called through a base pointer:
+
+```cpp
+Animal* a = new Reptile();
+a->makeSound();
+```
+
+The program decides at runtime which function to call based on the real object type (Reptile).
+
+This is enabled by `virtual`.

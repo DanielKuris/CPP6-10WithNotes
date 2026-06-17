@@ -1,0 +1,209 @@
+
+1. Why did we use struct instead of class in some assignments?
+   Answer: Struct is used when we want simple data containers with public members by default. 
+   Class is used when we need encapsulation and access control.
+
+---
+
+2. What is a vector and what is the difference between size and capacity? How does resize work?
+   Answer:
+
+* vector = dynamic array
+* size = number of active elements
+* capacity = allocated memory
+* resize changes size (can add/remove elements and default-initialize new ones)
+
+Example:
+v.resize(10);
+
+---
+
+3. What happens if we access a vector element beyond its capacity?
+   Answer: Undefined behavior if using operator[]. At() throws an exception if out of bounds.
+
+---
+
+4. What is map vs unordered_map?
+   Answer:
+
+map: balanced tree (ordered by key), operations like insert/find/erase take **O(log n)**
+unordered_map: hash table (no ordering), operations like insert/find/erase take **average O(1)**, worst-case **O(n)**
+
+
+---
+
+5. What is a set and what is special about it?
+   Answer:
+
+* stores unique elements only
+* automatically sorted
+* no duplicates allowed
+
+---
+
+6. How would you implement a vector that behaves like a set?
+   Answer:
+
+* keep vector sorted
+* use binary search (lower_bound)
+* prevent duplicates manually before insertion
+
+---
+
+7. How do you sort a set in descending order?
+   Answer:
+   Use comparator:
+
+set<int, greater<int>> s;
+
+---
+
+8. What makes a class abstract?
+   Answer:
+   A class with at least one pure virtual function.
+
+Example:
+virtual void f() = 0;
+
+---
+
+9. Can abstract class functions be implemented in .cpp?
+   Answer: Yes. Only pure virtual functions must be overridden; other methods can be implemented normally.
+
+---
+
+10. What is override vs overload?
+    Answer:
+
+* override: redefining virtual function in derived class
+* overload: same name, different parameters
+
+---
+
+11. What is inheritance and why do we need virtual functions?
+    Answer:
+    Inheritance allows code reuse and polymorphism. Virtual functions enable runtime dispatch (correct derived function call via base pointer).
+
+---
+
+12. What is object slicing?
+    Answer:
+    When assigning derived object to base object by value, derived part is lost.
+
+Example:
+Animal a = Dog();
+
+---
+
+13. Why do we need a virtual destructor?
+    Answer:
+    To ensure proper cleanup of derived objects when deleted through base pointer.
+
+---
+
+14. What is a vtable and vptr?
+    Answer:
+
+* vtable: table of virtual functions
+* vptr: hidden pointer inside object pointing to vtable
+  Used for runtime polymorphism.
+
+---
+
+15. What are smart pointers?
+    Answer:
+
+Smart pointers are C++ objects (from <memory>) that manage dynamic memory automatically and help avoid manual new/delete.
+
+std::unique_ptr: single ownership
+Only one pointer owns the object. It cannot be copied, only moved. When it goes out of scope, the object is automatically deleted.
+std::shared_ptr: shared ownership (reference counting)
+Multiple pointers can own the same object. Internally keeps a counter; object is deleted when the last shared_ptr is destroyed.
+std::weak_ptr: non-owning reference to a shared_ptr object
+Does not increase the reference count. Used to avoid circular references and must be converted to shared_ptr before accessing the object (lock()).
+
+---
+
+16. What is c_str()?
+    Answer:
+    Converts std::string to const char* (C-style string).
+
+Example:
+const char* s = str.c_str();
+
+---
+
+17. What is nth_element and why use it?
+    Answer:
+    Places element at correct sorted position without full sort. Average O(n).
+
+---
+
+18. What is the difference between sort and stable_sort?
+    Answer:
+
+std::sort:
+Sorts elements in ascending (or custom) order, but does not guarantee stability.
+This means that if two elements are equal according to the comparator, their original relative order may change.
+std::stable_sort:
+Sorts elements while preserving the relative order of equal elements (it is stable).
+If two elements compare as equal, they stay in the same order they appeared in originally.
+
+---
+
+19. What is the difference between erase and remove?
+    Answer:
+
+* remove: Does not actually erase elements from the container. It rearranges elements so that the “kept” values are moved to the front,
+ and returns an iterator to the new logical end. The container size stays unchanged until you manually erase.
+* erase: container method that actually deletes elements by changing the container’s internal structure and size,
+ not just rearranging values
+
+---
+
+20. Why do we need erase-remove idiom?
+    Answer:
+    Because remove alone does not delete elements; erase finalizes removal.
+
+Example:
+v.erase(remove(v.begin(), v.end(), x), v.end());
+
+---
+
+21. What is find_if?
+    Answer:
+    Returns iterator to first element matching condition or end if not found.
+
+---
+
+22. What is vector vs list for insert/delete in middle?
+    Answer:
+
+* **`vector`**: slow insert/delete in the middle (**O(n)**) because elements are stored in a **contiguous array**,
+ so inserting/removing requires shifting many elements to maintain order in memory.
+
+* **`list` (doubly linked list)**: fast insert/delete in the middle (**O(1)** *after reaching the position*) 
+because it only updates **pointers between nodes**, so no shifting of elements is needed.
+
+* **Trade-off**:
+
+  * `vector` → fast access (**O(1)** random access), cache-friendly memory
+  * `list` → slow access (**O(n)** traversal), but efficient structural modifications
+
+
+---
+
+23. Why use struct instead of class (again conceptually in STL contexts)?
+    Answer:
+    Same as #1 — mainly for lightweight data containers and default public access.
+
+---
+
+25. What is the difference between remove and erase (ownership)?
+    Answer:
+
+* remove belongs to <algorithm>
+* erase belongs to containers like vector, string
+
+---
+

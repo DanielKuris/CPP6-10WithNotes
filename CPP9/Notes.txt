@@ -1,0 +1,253 @@
+The creation of these notes involved generating using LLM by this prompt text:
+    " I want to add a txt file that fully covers each terms and specifically where it is used:
+    Full specialization - what it is, used in (file x, func y) Partial specialization ... "
+
+===========================================================
+
+## 1. std::tuple
+
+---
+
+What it is:
+A fixed-size container that stores multiple values of different types in a single object.
+
+Where used:
+
+* StudentRecord.hpp
+
+  * using StudentRecord = std::tuple<std::string, int, double>
+  * createRecord(...)
+  * get<0>, get<1>, get<2>
+  * unpackRecord(...)
+
+Purpose:
+Store structured data (name, id, grade) without creating a class.
+
+===========================================================
+
+## 2. std::tie
+
+---
+
+What it is:
+A utility that unpacks tuple values into separate variables.
+
+Where used:
+
+* StudentRecord.cpp
+
+  * unpackRecord(...)
+
+Purpose:
+Allows destructuring of tuple into variables:
+name, id, grade = record
+
+===========================================================
+
+## 3. std::vector
+
+---
+
+What it is:
+A dynamic array that automatically resizes.
+
+Where used:
+
+* StudentRecord.hpp / cpp
+
+  * collections of StudentRecord
+  * sortByGrade, sortByName, filterByGrade
+
+* CourseManager.hpp / cpp
+
+  * getAllStudentIds
+  * getEnrolledStudents
+  * getStudentCourses
+
+Purpose:
+Store ordered collections with fast iteration and dynamic size.
+
+===========================================================
+
+## 4. std::map
+
+---
+
+What it is:
+A sorted associative container (key → value).
+
+Where used:
+
+* CourseManager.hpp
+
+  * students: id → StudentRecord
+  * courses: courseName → set<int>
+  * grades: (studentId, courseName) → double
+
+Purpose:
+Efficient lookup using keys.
+
+===========================================================
+
+## 5. std::set
+
+---
+
+What it is:
+A sorted collection of unique elements.
+
+Where used:
+
+* CourseManager.hpp
+
+  * courses[courseName] = set<int>
+
+Purpose:
+Ensure no duplicate student enrollments per course.
+
+===========================================================
+
+## 6. Structured Bindings
+
+---
+
+What it is:
+Syntax for unpacking map pairs or tuples into variables.
+
+Where used:
+
+* CourseManager.cpp
+
+  * for (const auto& [id, _] : students)
+
+Purpose:
+Cleaner iteration over map<pair> structures.
+
+===========================================================
+
+## 7. Range-based for loop
+
+---
+
+What it is:
+Simplified loop syntax for iterating over containers.
+
+Where used:
+
+* CourseManager.cpp
+* StudentRecord.cpp
+* StringUtils.cpp usage patterns
+
+Purpose:
+Simplify iteration over STL containers.
+
+===========================================================
+
+## 8. std::pair
+
+---
+
+What it is:
+A structure holding two values (first, second).
+
+Where used:
+
+* std::map internal structure
+* grades map key: pair<int, string>
+
+Purpose:
+Represent composite keys like (studentId, courseName).
+
+===========================================================
+
+## 9. Type Traits (std::is_*)
+
+---
+
+What it is:
+Compile-time type classification tools.
+
+Where used:
+
+* TypeTraitsUtils.hpp
+
+  * std::is_integral
+  * std::is_floating_point
+  * std::is_same
+  * std::is_pointer
+
+Purpose:
+Enable compile-time decisions based on type properties.
+
+===========================================================
+
+## 10. if constexpr
+
+---
+
+What it is:
+Compile-time branching inside templates.
+
+Where used:
+
+* TypeTraitsUtils.hpp
+
+  * describeType<T>()
+  * numericToString<T>()
+
+Purpose:
+Eliminate runtime overhead by resolving type logic at compile time.
+
+===========================================================
+
+## 11. decltype
+
+---
+
+What it is:
+Deduce type of expressions at compile time.
+
+Where used:
+
+* safeAdd(T, U) return type deduction
+
+Purpose:
+Automatically determine correct return type for mixed arithmetic.
+
+===========================================================
+
+## 12. std::ostringstream
+
+---
+
+What it is:
+A stream-based string builder.
+
+Where used:
+
+* formatRecord (recommended fix)
+* numericToString (fixed version)
+
+Purpose:
+Convert values to strings with full formatting control.
+
+===========================================================
+
+## 13. std::fixed + std::setprecision
+
+---
+
+What it is:
+Controls floating-point formatting in streams.
+
+Where used:
+
+* formatRecord
+* numericToString
+
+Purpose:
+Force consistent numeric output (e.g., 92.5 instead of 92.500000).
+
+===========================================================
+
+End of Notes
