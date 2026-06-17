@@ -1,0 +1,142 @@
+The creation of these notes involved generating using LLM by this prompt text:
+
+" I want to add a txt file that fully covers each terms and specifically where it is used:
+Full specialization - what it is, used in (file x, func y)
+Partial specialization ... "
+
+
+Physics & Math Computation Engine — Concept Coverage Notes
+===========================================================
+
+1. Full Specialization
+----------------------
+What it is:
+A template specialization for a *specific type* where the behavior is completely overridden.
+
+Where used:
+- TypeInfo.hpp
+  - TypeInfo<int>
+  - TypeInfo<double>
+  - TypeInfo<bool>
+  - TypeInfo<std::string>
+
+- Formatter.hpp
+  - Formatter<int>
+  - Formatter<double>
+  - Formatter<bool>
+  - Formatter<std::string>
+
+- Derivative.hpp
+  - Derive<Const<N>>
+  - Derive<Var>
+
+Purpose:
+Provide type-specific *behavior* instead of generic template logic.
+
+===========================================================
+
+2. Partial Specialization
+-------------------------
+What it is:
+A template specialization that matches a *family of types* rather than a single type.
+
+Where used:
+- TypeInfo.hpp
+  - TypeInfo<T*> (pointer types)
+
+Purpose:
+Handle all pointer types uniformly (e.g., int*, double*, etc.)
+
+===========================================================
+
+3. Function Template Specialization (Swap)
+------------------------------------------
+What it is:
+Special behavior for a function template depending on type.
+
+Where used:
+- MySwap.hpp
+  - mySwap<int>     → XOR swap
+  - mySwap<bool>    → logical swap
+  - mySwap<string>  → optimized swap
+  - generic mySwap<T>
+
+Purpose:
+Demonstrates type-dependent function behavior.
+
+===========================================================
+
+4. Class Specialization
+-----------------------
+What it is:
+A class template that behaves differently depending on type.
+
+Where used:
+- Formatter.hpp
+  - Formatter<int>
+  - Formatter<double>
+  - Formatter<bool>
+  - Formatter<std::string>
+
+Purpose:
+Different formatting logic per type (hex, scientific, boolean text, string formatting).
+
+===========================================================
+
+5. decltype
+------------
+What it is:
+A C++ keyword used to deduce the type of an expression at compile time.
+
+Where used:
+- DecltypeUtils.hpp
+  - add(T, U)
+  - multiply(T, U)
+  - maxOf(T, U)
+  - minOf(T, U)
+  - isAddResultFloating
+  - isMulResultIntegral
+
+Purpose:
+Automatically determine return types for mixed-type expressions.
+
+===========================================================
+
+6. Metaprogramming
+-------------------
+What it is:
+*Compile-time computation* using templates instead of runtime logic.
+
+Where used:
+- Derivative.hpp
+  - Const, Var, Add, Mul, Power
+  - Derive<T>::type
+
+Purpose:
+Build symbolic expression trees and compute derivatives at compile time.
+
+===========================================================
+
+7. constexpr
+------------
+What it is:
+Allows functions and values to be evaluated at compile time.
+
+Where used:
+- PhysicsUnits.hpp
+  - celsiusToFahrenheit
+  - fahrenheitToCelsius
+  - kmToMiles
+  - milesToKm
+  - kineticEnergy
+  - potentialEnergy
+  - massEnergy
+  - freeFallDistance
+  - constants: PI, GRAVITY, SPEED_OF_LIGHT
+
+Purpose:
+Enable compile-time physics computations.
+
+===========================================================
+
+End of Notes

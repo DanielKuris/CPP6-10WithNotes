@@ -1,0 +1,110 @@
+Assignment 7 – Core Concepts Notes (Templates, Iterators, Containers)
+
+------------------------------------------------------------
+1. Templates (Generic Programming)
+
+Idea:
+A template lets you write a class/function that works for any type T.
+Template applies to the next declaration that follows it (func/class)
+
+file: Container.hpp
+
+Example:
+template<typename T>
+class Container {
+    T* data;
+};
+
+Meaning:
+- Same Container works for int, string, Bird, etc.
+- Compiler generates version per type used
+
+------------------------------------------------------------
+2. Why templates must be in headers
+
+Idea:
+Templates are compiled only when used, so implementation must be visible.
+
+
+Meaning:
+- If this was in .cpp → linker errors
+- Compiler needs full definition when creating Stack<int>, Stack<string>, etc.
+
+------------------------------------------------------------
+3. Iterators
+
+Idea:
+Iterator allows traversal of container like a pointer.
+
+file: Container.hpp
+
+Example:
+Iterator begin() {
+    return Iterator(data);
+}
+
+Meaning:
+- Enables: for (auto x : container)
+- Abstracts pointer movement
+
+------------------------------------------------------------
+
+7. Generic Algorithms (Template Functions)
+
+Idea:
+Functions that work on any container type.
+
+file: Algorithms.hpp
+method:
+
+Example:
+template<typename ContainerType, typename T>
+int find(const ContainerType& c, const T& value)
+
+Meaning:
+- Works with Stack, Queue, Container
+- Uses iterators internally
+
+------------------------------------------------------------
+8. Filter (create new container)
+
+Idea:
+Returns a new container with selected elements.
+
+file: Algorithms.hpp
+
+Example:
+template<typename ContainerType, typename Predicate>
+ContainerType filter(const ContainerType& c, Predicate pred)
+
+Meaning:
+- Builds new result container
+- Keeps only matching elements
+
+------------------------------------------------------------
+9. Transform (modify in place)
+
+Idea:
+Applies function to every element.
+
+file: Algorithms.hpp
+
+Example:
+template<typename ContainerType, typename Func>
+void transform(ContainerType& c, Func func)
+
+Meaning:
+- Changes original container values using a lambda
+
+------------------------------------------------------------
+12. Key design idea of assignment
+
+Everything is built from:
+- Container<T> (generic storage)
+- Stack<T> / Queue<T> (special behaviors)
+- Algorithms<T> (generic functions)
+
+This mimics simplified STL design:
+- vector-like container
+- stack/queue adapters
+- algorithm library
